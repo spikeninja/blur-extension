@@ -18,10 +18,12 @@ export default defineManifest({
   permissions: [
     'sidePanel',
     'contentSettings',
+    'storage',
   ],
   content_scripts: [{
     js: ['src/content/main.tsx'],
-    matches: ['https://*/*'],
+    matches: ['<all_urls>'],
+    run_at: 'document_start',
   }],
   side_panel: {
     default_path: 'src/sidepanel/index.html',

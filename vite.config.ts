@@ -14,7 +14,12 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    crx({ manifest }),
+    crx({
+      manifest,
+      contentScripts: {
+        standaloneFiles: ['src/content/main.tsx'],
+      },
+    }),
     zip({ outDir: 'release', outFileName: `crx-${name}-${version}.zip` }),
   ],
   server: {
